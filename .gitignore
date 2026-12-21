@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+
+# Thư mục do extension VS Code (App Modernization) tự sinh
+.github/modernize/
