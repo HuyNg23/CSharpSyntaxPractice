@@ -1,6 +1,7 @@
-// Luyện cú pháp C# cho livecode — 22 bài, khoảng 1 tiếng.
+// Luyện cú pháp C# cho livecode — 22 bài, chia theo ngày (nhãn ở cuối dòng tiêu đề mỗi bài):
 // Mỗi bài in 2 dòng: "Bài N", rồi kết quả. So với dòng "Mong đợi" trong comment.
-// Bài đánh dấu [nếu còn giờ] thì làm sau cùng.
+//   [T2 21/12] 10 bài, 1 tiếng · [T3 22/12 — khởi động] và [T4 23/12 — khởi động] mỗi buổi 3 bài, 20 phút
+//   [chỉ đọc đáp án] và [bỏ — ...]: không cần code.
 // Làm xong mới mở DAP_AN.md. Chạy: dotnet run
 
 using System.Text;
@@ -17,7 +18,7 @@ Bai20(); Bai21(); Bai22();
 // A. Dictionary
 // =====================================================================
 
-// Bài 1 — Đếm tần suất ký tự
+// Bài 1 — Đếm tần suất ký tự   [T2 21/12]
 // Đếm số lần mỗi ký tự trong word bằng Dictionary<char, int>.
 // Dùng GetValueOrDefault, không dùng if ContainsKey. In theo ký tự tăng dần,
 // duyệt bằng foreach (var (character, count) in ...).
@@ -32,9 +33,12 @@ void Bai01()
         charCount[character] = charCount.GetValueOrDefault(character) + 1;
 
     var outputsParts = new List<string>();
+    foreach (var (character, count) in charCount.OrderBy(pair => pair.Key))
+        outputsParts.Add($"{character}:{count}");
+    Console.WriteLine(string.Join(" ", outputsParts));
 }
 
-// Bài 2 — Tra cứu an toàn
+// Bài 2 — Tra cứu an toàn   [T2 21/12]
 // Tra giá từng sản phẩm trong productNames bằng TryGetValue
 // (không dùng prices[key] trực tiếp).
 // Mong đợi: apple=12000, kiwi=không có
@@ -43,10 +47,17 @@ void Bai02()
     Console.WriteLine("Bài 2");
     var prices = new Dictionary<string, int> { ["apple"] = 12000, ["banana"] = 5000 };
     var productNames = new[] { "apple", "kiwi" };
-    // TODO
+    var outputParts = new List<string>();
+    foreach (var productionName in productNames)
+    {
+        outputParts.Add(prices.TryGetValue(productionName, out var price))
+        ? $"{productName} = {price}"
+        : $"{productName} = không có";
+    }
+    console.WriteLine(string.Join(", ", outputParts));
 }
 
-// Bài 3 — Từ xuất hiện nhiều nhất
+// Bài 3 — Từ xuất hiện nhiều nhất   [T2 21/12]
 // Tách sentence thành từ, đếm bằng Dictionary, rồi tìm từ có số lần lớn nhất (không dùng LINQ).
 // Mong đợi: the 3
 void Bai03()
@@ -56,7 +67,7 @@ void Bai03()
     // TODO
 }
 
-// Bài 4 — Gom nhóm vào Dictionary<string, List<int>>   [nếu còn giờ]
+// Bài 4 — Gom nhóm vào Dictionary<string, List<int>>   [chỉ đọc đáp án]
 // Gom số chẵn vào key "chan", số lẻ vào key "le".
 // Dùng mẫu: TryGetValue, chưa có thì tạo List mới rồi gán vào dict.
 // Mong đợi: chan: 2,4,6 | le: 1,3,5
@@ -71,7 +82,7 @@ void Bai04()
 // B. HashSet, Stack, Queue, PriorityQueue, LinkedList
 // =====================================================================
 
-// Bài 5 — HashSet
+// Bài 5 — HashSet   [T2 21/12]
 // (a) Tìm phần tử trùng đầu tiên trong numbers, dùng giá trị trả về của HashSet.Add.
 // (b) Giao của firstArray và secondArray bằng IntersectWith, in tăng dần.
 // Mong đợi: trùng đầu tiên=1, giao=2,4
@@ -84,7 +95,7 @@ void Bai05()
     // TODO
 }
 
-// Bài 6 — Stack
+// Bài 6 — Stack   [T2 21/12]
 // (a) Đảo chuỗi "hello" bằng Stack<char>.
 // (b) Push 1, 2, 3 vào Stack<int>. Lấy Peek, rồi Pop một lần, rồi Count.
 //     Sau đó Clear và gọi TryPop trên stack rỗng.
@@ -95,7 +106,7 @@ void Bai06()
     // TODO
 }
 
-// Bài 7 — Queue
+// Bài 7 — Queue   [T2 21/12]
 // Enqueue A, B, C. Dequeue một lần. Enqueue D. Peek. In phần còn lại theo thứ tự.
 // Mong đợi: ra=A peek=B con=B C D
 void Bai07()
@@ -104,7 +115,7 @@ void Bai07()
     // TODO
 }
 
-// Bài 8 — PriorityQueue
+// Bài 8 — PriorityQueue   [T2 21/12]
 // (a) PriorityQueue<string, int>: số ưu tiên nhỏ ra trước. Lấy hết tasks bằng TryDequeue.
 // (b) Lấy 3 số lớn nhất của numbers bằng PriorityQueue max-heap
 //     (gợi ý: Comparer<int>.Create, hoặc dùng priority = -number).
@@ -117,7 +128,7 @@ void Bai08()
     // TODO
 }
 
-// Bài 9 — LinkedList (nền tảng của bài LRU Cache)
+// Bài 9 — LinkedList (nền tảng của bài LRU Cache)   [T2 21/12]
 // Từ danh sách 1,2,3: AddFirst(0), AddLast(4), xoá giá trị 2,
 // rồi tìm node có giá trị 3 và chuyển nó lên đầu (Remove(node) rồi AddFirst(node)).
 // Mong đợi: 3 0 1 4 | first=3 last=4
@@ -132,7 +143,7 @@ void Bai09()
 // C. Mảng và List
 // =====================================================================
 
-// Bài 10 — Giá trị mặc định và Array.Fill   [nếu còn giờ]
+// Bài 10 — Giá trị mặc định và Array.Fill   [chỉ đọc đáp án]
 // Tạo 2 mảng int dài 5: một mảng để mặc định, một mảng Fill toàn -1.
 // Mong đợi: 0 0 0 0 0 | -1 -1 -1 -1 -1
 void Bai10()
@@ -141,7 +152,7 @@ void Bai10()
     // TODO
 }
 
-// Bài 11 — Mảng 2 chiều int[,] và mảng răng cưa int[][]
+// Bài 11 — Mảng 2 chiều int[,] và mảng răng cưa int[][]   [T4 23/12 — khởi động]
 // (a) Tạo int[3,4] với grid[row, col] = row * 4 + col. Dùng GetLength(0)/GetLength(1)
 //     tính tổng hàng cuối và tổng cột 0.
 // (b) Tạo tam giác Pascal 5 dòng bằng int[][] (dòng thứ row dài row + 1). In dòng cuối.
@@ -152,7 +163,7 @@ void Bai11()
     // TODO
 }
 
-// Bài 12 — Array.Sort với comparer
+// Bài 12 — Array.Sort với comparer   [T2 21/12]
 // Sắp intervals theo phần tử đầu tăng dần; bằng nhau thì theo phần tử sau.
 // Mong đợi: [1,1] [1,2] [2,4] [3,5]
 void Bai12()
@@ -162,7 +173,7 @@ void Bai12()
     // TODO
 }
 
-// Bài 13 — list.Sort với tuple
+// Bài 13 — list.Sort với tuple   [T4 23/12 — khởi động]
 // Sắp students theo điểm giảm dần; cùng điểm thì tên tăng dần.
 // Mong đợi: Dung:10 Binh:9 An:8 Chi:8
 void Bai13()
@@ -172,7 +183,7 @@ void Bai13()
     // TODO
 }
 
-// Bài 14 — Các thao tác List   [nếu còn giờ]
+// Bài 14 — Các thao tác List   [chỉ đọc đáp án]
 // Trên numbers, lần lượt: Add(1), Insert(0, 9), Remove(3) (xoá theo giá trị), RemoveAt(1).
 // Rồi lấy IndexOf(1) và Contains(5). Cuối cùng Reverse và in list.
 // Mong đợi: 1 8 9 | indexOf1=2 contains5=False
@@ -187,7 +198,7 @@ void Bai14()
 // D. Chuỗi
 // =====================================================================
 
-// Bài 15 — Split + int.TryParse
+// Bài 15 — Split + int.TryParse   [T2 21/12]
 // Tách csvInput theo dấu phẩy, bỏ khoảng trắng và phần tử rỗng (StringSplitOptions).
 // Cộng các số nguyên hợp lệ, đếm số phần tử không phải số nguyên.
 // Mong đợi: tong=32 loi=2
@@ -198,7 +209,7 @@ void Bai15()
     // TODO
 }
 
-// Bài 16 — char[] + Array.Reverse
+// Bài 16 — char[] + Array.Reverse   [T3 22/12 — khởi động]
 // Đảo từng từ trong sentence, giữ nguyên thứ tự các từ.
 // Mong đợi: olleh dlrow
 void Bai16()
@@ -208,7 +219,7 @@ void Bai16()
     // TODO
 }
 
-// Bài 17 — StringBuilder
+// Bài 17 — StringBuilder   [T3 22/12 — khởi động]
 // Nén textToCompress: mỗi đoạn ký tự lặp liên tiếp thành ký tự + số lần.
 // Mong đợi: a3b1c2d4
 void Bai17()
@@ -218,7 +229,7 @@ void Bai17()
     // TODO
 }
 
-// Bài 18 — char.IsLetterOrDigit
+// Bài 18 — char.IsLetterOrDigit   [bỏ — làm qua bài Valid Palindrome ngày T3]
 // Giữ lại chữ và số trong sentence, đổi về chữ thường, rồi kiểm tra đối xứng bằng 2 con trỏ.
 // Mong đợi: amanaplanacanalpanama True
 void Bai18()
@@ -228,7 +239,7 @@ void Bai18()
     // TODO
 }
 
-// Bài 19 — Chuẩn hoá họ tên   [nếu còn giờ]
+// Bài 19 — Chuẩn hoá họ tên   [chỉ đọc đáp án]
 // Bỏ khoảng trắng thừa trong rawFullName, viết hoa chữ cái đầu mỗi từ (Substring, string.Join).
 // Mong đợi: Nguyễn Quang Huy
 void Bai19()
@@ -242,7 +253,7 @@ void Bai19()
 // E. Số
 // =====================================================================
 
-// Bài 20 — Tràn số
+// Bài 20 — Tràn số   [T3 22/12 — khởi động]
 // Với maxInt = int.MaxValue, in: maxInt + 1 (kiểu int), maxInt + 1 tính bằng long,
 // và checked(maxInt + 1) (bắt OverflowException, in tên exception).
 // Mong đợi: -2147483648 | 2147483648 | OverflowException
@@ -253,7 +264,7 @@ void Bai20()
     // TODO
 }
 
-// Bài 21 — int.MaxValue/MinValue làm giá trị khởi tạo
+// Bài 21 — int.MaxValue/MinValue làm giá trị khởi tạo   [bỏ — làm qua bài Best Time to Buy and Sell Stock ngày T3]
 // Một vòng lặp qua numbers: tìm min, max, và chênh lệch tuyệt đối lớn nhất
 // giữa 2 phần tử kề nhau. Dùng Math.Min, Math.Max, Math.Abs.
 // Mong đợi: min=-7 max=10 maxDiff=17
@@ -264,7 +275,7 @@ void Bai21()
     // TODO
 }
 
-// Bài 22 — Trung điểm trong binary search   [nếu còn giờ]
+// Bài 22 — Trung điểm trong binary search   [T4 23/12 — khởi động]
 // So sánh (low + high) / 2 với low + (high - low) / 2.
 // Rồi thử Math.Abs(int.MinValue) (bắt OverflowException).
 // Mong đợi: -97483648 | 2050000000 | OverflowException
