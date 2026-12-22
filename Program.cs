@@ -50,11 +50,11 @@ void Bai02()
     var outputParts = new List<string>();
     foreach (var productionName in productNames)
     {
-        outputParts.Add(prices.TryGetValue(productionName, out var price))
-        ? $"{productName} = {price}"
-        : $"{productName} = không có";
+        outputParts.Add(prices.TryGetValue(productionName, out var price)
+        ? $"{productionName} = {price}"
+        : $"{productionName} = không có");
     }
-    console.WriteLine(string.Join(", ", outputParts));
+    Console.WriteLine(string.Join(", ", outputParts));
 }
 
 // Bài 3 — Từ xuất hiện nhiều nhất   [T2 21/12]
@@ -64,8 +64,23 @@ void Bai03()
 {
     Console.WriteLine("Bài 3");
     var sentence = "the cat and the hat and the bat";
-    // TODO
+    var wordCount = new Dictionary<string, int>();
+    foreach(var word in sentence.Split(' '))
+        wordCount[word] = wordCount.GetValueOrDefault(word) + 1;
+    
+    string mostFrequentWord = "";
+    int highestCount = 0;
+    foreach (var (word, count) in wordCount)
+    {
+        if (count > highestCount)
+        {
+            mostFrequentWord = word;
+            highestCount = count;
+        }
+    }
+    Console.WriteLine($"{mostFrequentWord} {highestCount}");
 }
+
 
 // Bài 4 — Gom nhóm vào Dictionary<string, List<int>>   [chỉ đọc đáp án]
 // Gom số chẵn vào key "chan", số lẻ vào key "le".
@@ -75,7 +90,21 @@ void Bai04()
 {
     Console.WriteLine("Bài 4");
     int[] numbers = { 1, 2, 3, 4, 5, 6 };
-    // TODO
+    var numbersByParity = new Dictionary<string, List<int>>();
+    foreach (var number in numbers)
+    {
+        var parityKey = number % 2 == 0 ? "chan" : "le";
+        if (!numbersByParity.TryGetValue(parityKey, out
+        var group))
+        {
+            group = new List<int>();
+            numbersByParity[parityKey] = group;
+        }
+        group.Add(number);
+    }
+    Console.WriteLine($"chan: {string.Join(",", 
+    numbersByParity["chan"])} | le : {string.Join(",",
+    numbersByParity["le"])}");
 }
 
 // =====================================================================
@@ -92,7 +121,19 @@ void Bai05()
     int[] numbers = { 3, 1, 4, 1, 5, 9, 2, 6, 5 };
     int[] firstArray = { 1, 2, 2, 3, 4 };
     int[] secondArray = { 2, 4, 4, 6 };
-    // TODO
+    
+    var result = new HashSet<int>();
+    int firstDuplicate = -1;
+    foreach(var num in numbers){
+        if (!result.Add(num))
+        {
+            firstDuplicate = num;
+            break;
+        }    
+    }
+    var intersection = new HashSet<int>(firstArray);
+    intersection.IntersectWith(secondArray);
+    Console.WriteLine($"trùng đầu tiên={firstDuplicate}, giao = {string.Join(",", intersection.OrderBy(number => number))}");
 }
 
 // Bài 6 — Stack   [T2 21/12]
@@ -103,7 +144,20 @@ void Bai05()
 void Bai06()
 {
     Console.WriteLine("Bài 6");
-    // TODO
+    var charStack = new Stack<char>();
+    foreach (var character in "hello") charStack.Push(character);
+    var reversedText = new StringBuilder();
+    while (charStack.Count > 0) reversedText.Append(charStack.Pop());
+
+    var numberStack = new Stack<int>();
+    numberStack.Push(1); numberStack.Push(2); numberStack.Push(3);
+    var topValue = numberStack.Peek();
+    var poppedValue = numberStack.Pop();
+    var remainingCount = numberStack.Count;
+    numberStack.Clear();
+    var popSucceeded = numberStack.TryPop(out _);
+
+    Console.WriteLine($"{reversedText} | peek={topValue} pop={poppedValue} count = {remainingCount} tryPopRong={popSucceeded}");
 }
 
 // Bài 7 — Queue   [T2 21/12]
@@ -112,7 +166,13 @@ void Bai06()
 void Bai07()
 {
     Console.WriteLine("Bài 7");
-    // TODO
+    var customerQueue = new Queue<string>();
+    customerQueue.Enqueue("A"); customerQueue.Enqueue("B");
+    customerQueue.Enqueue("C");
+    var servedCustomer = customerQueue.Dequeue();
+    customerQueue.Enqueue("D");
+    var nextCustomer = customerQueue.Peek();
+    Console.WriteLine($"ra={servedCustomer} peek={nextCustomer} con={string.Join("", customerQueue)}");
 }
 
 // Bài 8 — PriorityQueue   [T2 21/12]
@@ -125,7 +185,19 @@ void Bai08()
     Console.WriteLine("Bài 8");
     var tasks = new (string Name, int Priority)[] { ("review", 3), ("deploy", 1), ("fix", 2) };
     int[] numbers = { 5, 1, 9, 3, 7, 2 };
-    // TODO
+    var taskQueue = new PriorityQueue<string, int>();
+    foreach(var (name, priority) in tasks) taskQueue.Enqueue(name, priority);
+    var processingOrder = new List<string>();
+    while (taskQueue.TryDequeue(out var taskName, out _))
+    processingOrder.Add(taskName);
+
+    var descending = Comparer<int>.Create((left, right) => right.CompareTo(left));
+    var maxHeap = new PriorityQueue<int, int>(descending);
+    foreach (var number in numbers) maxHeap.Enqueue(number, number);
+    var topThree = new List<int>();
+    for (int i = 0; i < 3; i++) topThree.Add(maxHeap.Dequeue());
+
+    Console.WriteLine($"{string.Join(" ", processingOrder)} | top3={string.Join(" ", topThree)}");
 }
 
 // Bài 9 — LinkedList (nền tảng của bài LRU Cache)   [T2 21/12]
