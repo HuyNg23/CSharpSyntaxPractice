@@ -14,6 +14,8 @@ Bai10(); Bai11(); Bai12(); Bai13(); Bai14();
 Bai15(); Bai16(); Bai17(); Bai18(); Bai19();
 Bai20(); Bai21(); Bai22();
 
+Algorithms.Run();   // Bài thuật toán, xem Algorithms.cs
+
 // =====================================================================
 // A. Dictionary
 // =====================================================================
@@ -242,7 +244,9 @@ void Bai12()
 {
     Console.WriteLine("Bài 12");
     int[][] intervals = { new[] { 3, 5 }, new[] { 1, 2 }, new[] { 2, 4 }, new[] { 1, 1 } };
-    // TODO
+    Array.Sort(intervals, (left, right) =>
+    left[0] != right[0] ? left[0].CompareTo(right[0]) : left[1].CompareTo(right[1]));
+    Console.WriteLine(string.Join(" ", intervals.Select(interval => $"[{interval[0]}, {interval[1]}]")));
 }
 
 // Bài 13 — list.Sort với tuple   [T4 23/12 — khởi động]

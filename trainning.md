@@ -50,7 +50,7 @@
 ### T3 22/12 — 5 tiếng: two pointers/stack + SQL cơ bản
 
 - [ ] **0:20** Khởi động cú pháp: Bài 16 (`char[]`), Bài 17 (`StringBuilder`), Bài 20 (tràn số)
-- [ ] **2:10** Thuật toán
+- [ ] **2:10** Thuật toán — làm trong [Algorithms.cs](Algorithms.cs), đáp án ở [DAP_AN_THUAT_TOAN.md](DAP_AN_THUAT_TOAN.md)
   - [ ] Valid Palindrome (thay cho Bài 18)
   - [ ] Best Time to Buy and Sell Stock (thay cho Bài 21)
   - [ ] Longest Substring Without Repeating Characters
