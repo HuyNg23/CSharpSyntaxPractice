@@ -18,8 +18,26 @@ static class Algorithms
     // Yêu cầu: O(n) thời gian, O(1) bộ nhớ — KHÔNG tạo chuỗi mới (khác cách làm ở Bài 18).
     public static bool IsPalindrome(string text)
     {
-        // TODO
-        throw new NotImplementedException();
+        int left = 0;
+        int right = text.Length - 1;
+        while(left < right)
+        {
+            if (!char.IsLetterOrDigit(text[left]))
+            {
+                left++;
+                continue;
+            }
+            if (!char.IsLetterOrDigit(text[right]))
+            {
+                right--;
+                continue;
+            }
+            if(char.ToLower(text[left]) != char.ToLower(text[right]))
+                 return false;
+                 left++;
+                 right--;
+        }
+        return true;
     }
 
     // =================================================================
@@ -34,8 +52,14 @@ static class Algorithms
     // Yêu cầu: O(n) thời gian — duyệt mảng một lần.
     public static int MaxProfit(int[] prices)
     {
-        // TODO
-        throw new NotImplementedException();
+        int bestProfit = 0;
+        int lowestPrice = int.MaxValue;
+        foreach( int price in prices)
+        {
+            lowestPrice = Math.Min(lowestPrice, price);
+            bestProfit = Math.Max(bestProfit, price - lowestPrice);
+        }
+        return bestProfit;
     }
 
     // =================================================================
@@ -69,15 +93,26 @@ static class Algorithms
     // Yêu cầu: O(n) thời gian. Cách thử mọi chuỗi con O(n²) hoặc O(n³) chỉ dùng để nói ý tưởng ban đầu.
     public static int LengthOfLongestUniqueSubstring(string text)
     {
-        // TODO
-        throw new NotImplementedException();
+        var windowChar = new HashSet<char>();
+        int windowStart = 0, longestSubString = 0;
+        for(int windowEnd = 0; windowEnd < text.Length; windowEnd++)
+        {
+            while (!windowChar.Add(text[windowEnd]))
+            {
+                windowChar.Remove(text[windowStart]);
+                windowStart++;
+            }
+            longestSubString = Math.Max(longestSubString, windowEnd - windowStart + 1);
+        }
+        return longestSubString;
     }
 
     // =================================================================
     // Thuật toán 5 — Merge Intervals (medium, 25–30 phút)
     // =================================================================
     // Mỗi phần tử intervals[i] = [start, end]. Gộp mọi khoảng chồng lên nhau
-    // (chạm nhau cũng tính là chồng, ví dụ [1,4] và [4,5]). Trả về các khoảng sau khi gộp,
+    // (chạm nhau cũng tính là chồng, ví dụ [1,4] và [4,5]). 
+    // Trả về các khoảng sau khi gộp,
     // sắp theo start tăng dần. Đầu vào CHƯA được sắp xếp.
     //
     // Ví dụ: [[1,3],[2,6],[8,10],[15,18]] → [[1,6],[8,10],[15,18]]
@@ -86,8 +121,21 @@ static class Algorithms
     // Yêu cầu: O(n log n) thời gian.
     public static int[][] MergeIntervals(int[][] intervals)
     {
-        // TODO
-        throw new NotImplementedException();
+        if (intervals.Length == 0) return intervals;
+        Array.Sort(intervals, (left, right) => left[0].CompareTo(right[0]));
+        var merged = new List<int[]> {new[] {intervals[0][0], intervals[0][1]}};
+
+        for (int i = 1; i<intervals.Length; i++)
+        {
+            var lastInterval = merged[^1];
+            var currentIntervals = intervals[i];
+            if(currentIntervals[0] <= lastInterval[1])
+                lastInterval[1] = Math.Max(lastInterval[1], currentIntervals[1]);
+            else
+                merged.Add(new[] {currentIntervals[0], currentIntervals[1]});
+        }
+        return merged.ToArray();
+
     }
 
     // =================================================================
