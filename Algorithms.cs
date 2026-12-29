@@ -77,8 +77,15 @@ static class Algorithms
     // Yêu cầu: O(n) thời gian.
     public static bool IsValidParentheses(string brackets)
     {
-        // TODO
-        throw new NotImplementedException();
+        var expectedClosers = new Stack<char>();
+        foreach (var bracket in brackets){
+            if(bracket == '(') expectedClosers.Push(')');
+            else if (bracket == '{') expectedClosers.Push('}');
+            else if (bracket == '[') expectedClosers.Push(']');
+            else if (expectedClosers.Count == 0 || expectedClosers.Pop() != bracket)
+                return false;
+        }
+        return expectedClosers.Count == 0;
     }
 
     // =================================================================

@@ -90,7 +90,7 @@
   - [ ] `ToDictionary`, `ToLookup`, `First` vs `FirstOrDefault` vs `Single`
   - [ ] Deferred execution: query chạy khi nào; `IEnumerable` vs `IQueryable`; `AsNoTracking`; lỗi N+1 trong EF Core
   - [ ] ~10 bài: tổng tiền theo khách, top 3 mỗi nhóm, khách không có giao dịch, gom theo tháng…
-- [ ] **2:00** OOP và tính năng ngôn ngữ, mỗi mục viết một đoạn code ngắn
+- [ ] **2:00** OOP và tính năng ngôn ngữ — luyện trong [`Desktop\OopApiPractice\OopPractice`](../OopApiPractice/README.md), đáp án [DAP_AN_OOP.md](../OopApiPractice/DAP_AN_OOP.md)
   - [ ] `class` vs `struct` vs `record`; value type vs reference type; `ref` / `out` / `in`; boxing
   - [ ] `interface` vs `abstract class`; `virtual` / `override` / `new`; `sealed`; `static`
   - [ ] Property, `init`, access modifier; generic có ràng buộc `where T : ...`
@@ -105,7 +105,7 @@
 
 ### T6 25/12 — 4 tiếng: API nhỏ + STAR lượt 2
 
-- [ ] **2:30** Bấm giờ dựng API CRUD (EF Core + SQLite hoặc InMemory)
+- [ ] **2:30** Bấm giờ dựng API CRUD (EF Core + SQLite hoặc InMemory) — đề [DE_BAI_API.md](../OopApiPractice/DE_BAI_API.md), kiểm bằng [CustomerApi.http](../OopApiPractice/CustomerApi.http), đáp án [DAP_AN_API.md](../OopApiPractice/DAP_AN_API.md)
   - [ ] Khách hàng / tài khoản: tạo, sửa, xoá, xem chi tiết, danh sách có lọc + phân trang
   - [ ] Validation; mã lỗi đúng: 400 (đầu vào sai), 404 (không có), 409 (trùng dữ liệu)
   - [ ] Đăng ký DI đúng lifetime (Singleton / Scoped / Transient); async/await đúng cách, không dùng `.Result`

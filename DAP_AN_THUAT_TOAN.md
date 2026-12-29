@@ -96,47 +96,54 @@ Thời gian O(n), bộ nhớ O(1).
 ## Thuật toán 3 — Valid Parentheses (easy)
 
 ### Ý tưởng
-Dùng `Stack<char>`: gặp ngoặc mở thì `Push`. Gặp ngoặc đóng thì `Pop` ngoặc mở gần nhất ra và kiểm có đúng loại không. Cuối cùng stack phải rỗng.
+Dùng `Stack<char>`, nhưng **gặp ngoặc mở thì push luôn ngoặc đóng tương ứng**. Stack lúc nào cũng là danh sách "các ngoặc đóng đang chờ", cái cần đóng trước nằm trên đỉnh.
 
-Dùng `Dictionary` ánh xạ ngoặc đóng sang ngoặc mở tương ứng để khỏi viết 3 nhánh `if`.
+Gặp ngoặc đóng thì `Pop` ra so: phải đúng bằng ngoặc vừa gặp. Hết chuỗi, stack phải rỗng.
+
+### Chạy tay `"{[]}"`
+| Ký tự | Việc làm | Stack sau (đỉnh bên phải) |
+|---|---|---|
+| `{` | push `}` | `}` |
+| `[` | push `]` | `} ]` |
+| `]` | pop ra `]`, khớp | `}` |
+| `}` | pop ra `}`, khớp | rỗng → `true` |
 
 ### Chạy tay `"([)]"`
-| Ký tự | Stack trước | Việc làm |
+| Ký tự | Việc làm | Stack sau |
 |---|---|---|
-| `(` | rỗng | Push → `(` |
-| `[` | `(` | Push → `( [` |
-| `)` | `( [` | Pop ra `[`, cần `(` → sai → `false` |
+| `(` | push `)` | `)` |
+| `[` | push `]` | `) ]` |
+| `)` | pop ra `]`, khác `)` | → `false` |
 
 ### Code
 ```csharp
 public static bool IsValidParentheses(string brackets)
 {
-    var matchingOpen = new Dictionary<char, char> { [')'] = '(', [']'] = '[', ['}'] = '{' };
-    var openStack = new Stack<char>();
+    var expectedClosers = new Stack<char>();
 
     foreach (var bracket in brackets)
     {
-        if (matchingOpen.TryGetValue(bracket, out var expectedOpen))
-        {
-            // Ngoặc đóng: stack rỗng hoặc ngoặc mở gần nhất sai loại thì không hợp lệ
-            if (!openStack.TryPop(out var lastOpen) || lastOpen != expectedOpen) return false;
-        }
-        else
-        {
-            openStack.Push(bracket);
-        }
+        if (bracket == '(') expectedClosers.Push(')');
+        else if (bracket == '[') expectedClosers.Push(']');
+        else if (bracket == '{') expectedClosers.Push('}');
+        else if (expectedClosers.Count == 0 || expectedClosers.Pop() != bracket) return false;
     }
-    return openStack.Count == 0;
+
+    return expectedClosers.Count == 0;
 }
 ```
-Bài này dùng lại đúng những gì bạn vừa học hôm qua: `TryGetValue` với `out var` (Bài 4), dấu `!` phủ định, và `TryPop` (Bài 6).
+Nhánh `else if` cuối là ngoặc đóng, sai ở 2 trường hợp:
+- `expectedClosers.Count == 0`: không có gì đang chờ đóng (ví dụ `"){"`).
+- `expectedClosers.Pop() != bracket`: ngoặc đóng đang chờ không khớp (ví dụ `"([)]"`).
+
+`||` dừng ngay khi vế trái đúng, nên stack rỗng thì `Pop()` không bao giờ được gọi, không bị exception.
 
 ### Độ phức tạp
 Thời gian O(n), bộ nhớ O(n) (trường hợp toàn ngoặc mở).
 
 ### Bẫy
-- `"(("`: quên kiểm `openStack.Count == 0` ở cuối thì sẽ trả `true`.
-- `"){"`: gặp ngoặc đóng khi stack rỗng; dùng `Pop()` thay `TryPop` sẽ ném `InvalidOperationException`.
+- `"(("`: quên kiểm `expectedClosers.Count == 0` ở cuối thì sẽ trả `true`.
+- `"){"`: đảo thứ tự thành `expectedClosers.Pop() != bracket || expectedClosers.Count == 0` thì `Pop()` chạy trên stack rỗng, ném `InvalidOperationException`. Kiểm `Count` phải đứng trước.
 - Mẹo nhanh: độ dài lẻ thì chắc chắn `false`.
 
 ### Câu hỏi nối tiếp
